@@ -67,8 +67,9 @@ a { color: inherit; text-decoration: none; }
   -webkit-mask-image: linear-gradient(to right, transparent, #000 12%); mask-image: linear-gradient(to right, transparent, #000 12%);
 }
 
-.header__area { position: absolute; z-index: 3; top: 18px; left: 4cqw; font-size: 14px; line-height: 1.7; }
-.header__area span { display: block; font-size: 13px; }
+/* 住所は、上の行とロゴのちょうど中間に置く（高さ＝上の行の頭からロゴの上端まで） */
+.header__area { position: absolute; z-index: 3; top: 23px; left: 4cqw; display: flex; flex-direction: column; height: calc(var(--h) * .13 - 23px); font-size: 14px; line-height: 1; }
+.header__area span { margin: auto 0; font-size: 13px; }
 .logo { position: absolute; z-index: 3; top: calc(var(--h) * .13); left: 4cqw; display: flex; align-items: center; gap: calc(var(--u) * 1.3); white-space: nowrap; }
 .logo__mark { flex: none; width: auto; height: clamp(80px, var(--u) * 7.2, 138px); }
 .logo__name { text-align: center; }

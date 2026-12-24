@@ -45,8 +45,21 @@ a { color: inherit; text-decoration: none; }
   /* ロゴ・一文・ボタンの大きさの単位。通常は幅の1%。横長の画面では高さに合わせて小さくし（最小8割）、上下の余白を保つ */
   --u: clamp(.8cqw, max(640px, var(--page-h, 100svh)) * .018, 1cqw);
 }
+/* 左側の背景：マイクロスコープを薄く敷く。本体がロゴと一文の間に見える大きさ・位置（本体の中心をページ幅の23%に合わせる） */
+.fv::before {
+  content: ""; position: absolute; top: calc(var(--h) * -.005); left: min(0px, 23cqw - var(--h) * .553);
+  height: calc(var(--h) * .56); aspect-ratio: 920 / 459;
+  background: url("../img/bg-microscope.jpg") 0 0 / 100% 100%; opacity: .5; filter: grayscale(1);
+  -webkit-mask-image: linear-gradient(#000 75%, transparent); mask-image: linear-gradient(#000 75%, transparent);
+}
+/* 左下の背景：口腔内スキャナー。歯型の3D画像が一文とボタンの間に見える位置。後ろに文字があるので薄くする */
+.fv::after {
+  content: ""; position: absolute; top: calc(var(--h) * .39 + var(--u) * 10); bottom: var(--nav-h); left: 0; width: 40cqw;
+  background: url("../img/bg-scanner.jpg") 0 0 / 100% auto no-repeat; opacity: .26; filter: grayscale(1);
+  -webkit-mask-image: linear-gradient(transparent, #000 25%); mask-image: linear-gradient(transparent, #000 25%);
+}
 .hero__photo {
-  position: absolute; top: 0; right: 0; width: 64%; height: calc(100% - var(--nav-h));
+  position: absolute; z-index: 1; top: 0; right: 0; width: 64%; height: calc(100% - var(--nav-h));
   object-fit: cover; object-position: 50% 12%;
   filter: saturate(.72) brightness(1.05);
   -webkit-mask-image: linear-gradient(to right, transparent, #000 12%); mask-image: linear-gradient(to right, transparent, #000 12%);
@@ -121,6 +134,7 @@ a { color: inherit; text-decoration: none; }
 /* ---------- スマートフォン・タブレット ---------- */
 @container page (max-width: 1150px) {
   .fv { display: block; overflow: visible; }
+  .fv::before, .fv::after { display: none; }
   .header { position: relative; z-index: 20; display: flex; justify-content: space-between; align-items: center; height: 72px; padding: 0 0 0 var(--gutter); background: var(--white); }
   .header__area { display: none; }
   .logo { position: static; gap: 10px; }

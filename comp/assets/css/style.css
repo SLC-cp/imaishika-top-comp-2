@@ -319,6 +319,8 @@ a { color: inherit; text-decoration: none; }
   .feature__photo { aspect-ratio: 5 / 7; object-position: var(--tall, 50% 50%); } /* 写真を文章より縦に長くする */
   .feature { grid-template-columns: 35cqw 1fr; column-gap: 3.5cqw; margin: 64px var(--gutter) 0 0; }
   .feature:nth-of-type(even) { grid-template-columns: 1fr 35cqw; margin: 64px 0 0 var(--gutter); }
+  .vice__cards { grid-template-columns: 1fr 1fr; }
+  .vice__card:last-child { grid-column: 1 / -1; }
 }
 @container page (min-width: 700px) and (max-width: 900px) {
   .info__br { display: inline; }

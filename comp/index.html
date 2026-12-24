@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>今井歯科医院｜愛媛県大洲市の歯科医院</title>
+<meta name="description" content="愛媛県大洲市新谷の今井歯科医院です。マイクロスコープを用いた根管治療から毎日の予防まで。予約制、お電話 0893-25-3711。大洲ICから車で約1分、無料駐車場10台。">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+
+<div class="fv">
+  <header class="header">
+    <p class="header__area">愛媛県大洲市の歯科医院／今井歯科医院</p>
+
+    <a class="logo" href="./">
+      <img class="logo__mark" src="assets/img/logo-mark.png" width="769" height="795" alt="">
+      <span class="logo__name">
+        <span class="logo__ja">今井歯科医院</span>
+        <span class="logo__en" lang="en">IMAI DENTAL CLINIC</span>
+      </span>
+    </a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav">メニュー</button>
+
+    <nav class="gnav" id="gnav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="#">根管治療</a></li>
+        <li><a href="#">インプラント</a></li>
+        <li><a href="#">セラミック・補綴</a></li>
+        <li><a href="#">治療例</a></li>
+        <li><a href="#">料金・保証</a></li>
+        <li><a href="#">医師・スタッフ</a></li>
+        <li><a href="#">アクセス</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="hero">
+    <img class="hero__photo" src="assets/img/fv-staff-2000.jpg"
+         srcset="assets/img/fv-staff-1000.jpg 1000w, assets/img/fv-staff-2000.jpg 2000w" sizes="(max-width: 1150px) 100vw, 64vw"
+         width="2000" height="1660" alt="医院の玄関前に並ぶ、院長・副院長とスタッフ" fetchpriority="high">
+
+    <div class="hero__copy">
+      <h1><span>健全な<em>歯</em>の組織を</span><span>可能な限り<em>保存</em>するために</span></h1>
+      <p>大洲市で36年、地域に寄り添う歯科医療を</p>
+      <ul class="hero__links">
+        <li><a href="#">抜歯と言われた方へ</a></li>
+        <li><a href="#">悩みから探す</a></li>
+      </ul>
+    </div>
+
+    <div class="hero__tel">
+      <p>ご予約・お問い合わせ（予約制）</p>
+      <a href="tel:0893253711">0893-25-3711</a>
+    </div>
+
+    <a class="hero__first" href="#">初めての方へ</a>
+  </main>
+</div>
+
+<section class="info" aria-label="初診のご予約とアクセス">
+  <div>
+    <h2>初診のご予約</h2>
+    <p>現在、約1か月先のご案内です。強い痛みや腫れ、歯が折れたなどお急ぎの方は、まずお電話ください。</p>
+  </div>
+  <div>
+    <h2>アクセス</h2>
+    <p>大洲市新谷191番地<br>大洲ICから車で約1分、無料駐車場10台</p>
+  </div>
+</section>
+
+<script>
+{
+  const btn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('gnav');
+  const toggle = open => {
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? '閉じる' : 'メニュー';
+    document.documentElement.classList.toggle('is-menu-open', open);
+  };
+  btn.addEventListener('click', () => toggle(btn.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) toggle(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { toggle(false); btn.focus(); }
+  });
+  new ResizeObserver(() => { if (document.body.clientWidth > 1150 && btn.getAttribute('aria-expanded') === 'true') toggle(false); }).observe(document.body);
+
+  // ブラウザの拡大縮小（Ctrl + / −）では配置を変えず、100%表示時の配置のまま大きさだけ変える。
+  // PCでは表示幅が狭くても常にPC用の配置（幅1280px以上）を実寸で表示し、入りきらない分は横スクロールで見せる。
+  // スマートフォン・タブレットは対象外で、通常どおり幅に合わせて配置が変わる。
+  // 確認用ページの枠の中では、枠の幅に合わせたSP・TBの配置を見せるため対象外にする。
+  const isPc = self === top && matchMedia('(hover: hover) and (pointer: fine)').matches && !/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  if (isPc) {
+    const PC_MIN = 1280;
+    // bar：スクロールバーの太さ。横スクロールが出るときは、その分だけ高さを控える
+    const setPage = (w, h, bar) => {
+      root.style.setProperty('--page-w', `${Math.max(w, PC_MIN)}px`);
+      root.style.setProperty('--page-h', `${w < PC_MIN ? h - bar : h}px`);
+    };
+    const KEY = 'zoom-base-2';
+    const root = document.documentElement;
+    let base; // 100%表示時の { dpr, w, h, page }
+    try { base = JSON.parse(sessionStorage.getItem(KEY)); } catch { /* 保存できない環境では都度判定 */ }
+    // 拡大縮小した状態で開かれたときのために、100%時の倍率（Windowsの表示スケール）を推定する
+    const guessDpr = () => {
+      const scales = [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 3];
+      const steps = [.25, .33, .5, .67, .75, .8, .9, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5];
+      const full = innerWidth * devicePixelRatio / outerWidth;
+      return scales.find((s) => Math.abs(full - s) < .02)
+        ?? scales.find((s) => Math.abs(devicePixelRatio - s) < .005)
+        ?? scales.find((s) => steps.some((z) => Math.abs(s * z - devicePixelRatio) < .01))
+        ?? devicePixelRatio;
+    };
+    let last = base ? base.last : { dpr: devicePixelRatio, w: innerWidth };
+    base ??= { dpr: guessDpr() };
+
+    const update = () => {
+      const ratio = devicePixelRatio / last.dpr;
+      // 倍率が変わっても幅が変わらない場合は、別のモニターへ移動しただけなので基準を取り直す
+      if (Math.abs(ratio - 1) > .01 && Math.abs(innerWidth * ratio - last.w) >= Math.abs(innerWidth - last.w)) base.dpr *= ratio;
+      last = { dpr: devicePixelRatio, w: innerWidth };
+
+      const zoom = devicePixelRatio / base.dpr;
+      if (Math.abs(zoom - 1) < .01) {
+        Object.assign(base, { w: innerWidth, h: innerHeight, page: root.clientWidth });
+        if (base.page >= PC_MIN) ['--page-w', '--page-h'].forEach((p) => root.style.removeProperty(p));
+        else setPage(base.page, base.h, base.w - base.page);
+      } else {
+        // 端数の誤差で折り返しが変わらないよう、ウィンドウが同じ大きさなら100%時の値をそのまま使う
+        const near = (now, was) => Math.abs(now * zoom - was) <= zoom + 1;
+        const w = near(innerWidth, base.w) ? base.w : Math.round(innerWidth * zoom);
+        const h = near(innerHeight, base.h) ? base.h : Math.round(innerHeight * zoom);
+        const bar = base.w ? base.w - base.page : Math.round((innerWidth - root.clientWidth) * zoom); // スクロールバーの幅
+        setPage(w - bar, h, bar);
+      }
+      try { sessionStorage.setItem(KEY, JSON.stringify({ ...base, last })); } catch { /* 同上 */ }
+    };
+    addEventListener('resize', update);
+    update();
+  }
+}
+</script>
+</body>
+</html>

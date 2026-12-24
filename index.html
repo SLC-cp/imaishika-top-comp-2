@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今井歯科医院 トップページ デザインカンプ</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="comp/assets/img/logo-mark.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@500&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F5EFEB;color:#2F4156;font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.6}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #C8D9E6}
+.bar-in{max-width:1480px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.ttl{flex:1 1 260px;min-width:0}
+.ttl p{margin:0;font-size:12px;font-weight:700;color:#4a6e7e}
+h1{margin:0;font:500 clamp(16px,2.2vw,20px)/1.4 "Zen Old Mincho","Yu Mincho",serif}
+.tabs{display:flex;gap:4px;padding:4px;background:#F5EFEB}
+.tabs button{border:0;background:none;color:inherit;font:500 14px/1.6 inherit;font-family:inherit;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.tabs small{margin-left:4px;font-size:11px}
+.tabs button[aria-pressed="true"]{background:#2F4156;color:#fff}
+.tabs button:focus-visible{outline:2px solid #4a6e7e;outline-offset:2px}
+.wrap{max-width:1480px;margin:0 auto;padding:20px 16px 48px}
+.note{margin:0 0 16px;font-size:13px;text-align:center}
+.stage{position:relative;margin:0 auto;overflow:hidden;background:#fff;box-shadow:0 6px 30px rgba(47,65,86,.14)}
+.stage iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
+@media (max-width:480px){.tabs{width:100%}.tabs button{flex:1;padding:8px 4px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <div class="ttl">
+      <p>デザインカンプ（確認用）</p>
+      <h1>今井歯科医院 トップページ案（ファーストビュー）</h1>
+    </div>
+    <div class="tabs" role="group" aria-label="表示する端末">
+      <button type="button" data-v="pc">PC<small>1440px</small></button>
+      <button type="button" data-v="tablet">タブレット<small>768px</small></button>
+      <button type="button" data-v="sp">スマホ<small>390px</small></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="note" id="note"></p>
+  <div class="stage" id="stage"></div>
+</main>
+<script>
+// w：表示幅、h：その端末の画面の高さ（ファーストビューの高さの基準）
+const VIEWS = { pc: { w: 1440, h: 900 }, tablet: { w: 768, h: 1024 }, sp: { w: 390, h: 844 } };
+const stage = document.getElementById('stage'), note = document.getElementById('note');
+let view, frame, height;
+function fit() {
+  const pad = getComputedStyle(stage.parentElement);
+  const s = Math.min(1, (stage.parentElement.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight)) / view.w);
+  stage.style.width = `${view.w * s}px`;
+  stage.style.height = `${height * s}px`;
+  Object.assign(frame.style, { width: `${view.w}px`, height: `${height}px`, transform: `scale(${s})` });
+  note.textContent = s < 1 ? `画面幅に合わせて縮小表示しています（実寸の約${Math.round(s * 100)}%）。` : '実寸で表示しています。';
+}
+function show(key) {
+  if (!Object.hasOwn(VIEWS, key)) key = 'pc';
+  view = VIEWS[key];
+  height = view.h;
+  document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === key));
+  const f = frame = document.createElement('iframe');
+  f.title = `${key} のカンプ`;
+  f.setAttribute('scrolling', 'no');
+  f.addEventListener('load', () => {
+    const d = f.contentDocument;
+    d.documentElement.style.setProperty('--page-h', `${VIEWS[key].h}px`);
+    // カンプ全体が見えるよう、枠を中身の高さに合わせる
+    new ResizeObserver(() => { if (f === frame) { height = Math.ceil(d.body.getBoundingClientRect().height); fit(); } }).observe(d.body);
+  });
+  f.src = 'comp/index.html';
+  stage.replaceChildren(f);
+  fit();
+}
+document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => { location.hash = b.dataset.v; scrollTo(0, 0); }));
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+addEventListener('resize', fit);
+show(location.hash.slice(1));
+</script>
+</body>
+</html>

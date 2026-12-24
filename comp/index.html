@@ -29,7 +29,7 @@
       </span>
     </a>
 
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav">メニュー</button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav" aria-label="メニュー"><span class="menu-btn__lines"></span><span class="menu-btn__text" lang="en">MENU</span></button>
 
     <nav class="gnav" id="gnav" aria-label="メインメニュー">
       <ul>
@@ -84,7 +84,7 @@
   const nav = document.getElementById('gnav');
   const toggle = open => {
     btn.setAttribute('aria-expanded', open);
-    btn.textContent = open ? '閉じる' : 'メニュー';
+    btn.querySelector('.menu-btn__text').textContent = open ? 'CLOSE' : 'MENU';
     document.documentElement.classList.toggle('is-menu-open', open);
   };
   btn.addEventListener('click', () => toggle(btn.getAttribute('aria-expanded') !== 'true'));

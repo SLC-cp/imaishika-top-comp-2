@@ -33,7 +33,54 @@
 
     <nav class="gnav" id="gnav" aria-label="メインメニュー">
       <ul>
-        <li><a href="#">診療案内</a></li>
+        <li class="gnav__sub">
+          <button class="gnav__toggle" type="button" aria-expanded="false" aria-controls="gnav-panel">診療案内</button>
+          <div class="gnav__panel" id="gnav-panel">
+            <div class="gnav__cats">
+              <div>
+                <p>根管治療</p>
+                <ul>
+                  <li><a href="#">精密根管治療</a></li>
+                  <li><a href="#">再根管治療</a></li>
+                  <li><a href="#">抜歯と言われた方へ</a></li>
+                </ul>
+              </div>
+              <div>
+                <p>インプラント</p>
+                <ul>
+                  <li><a href="#">インプラント治療</a></li>
+                </ul>
+              </div>
+              <div>
+                <p>セラミック・補綴</p>
+                <ul>
+                  <li><a href="#">被せ物・詰め物</a></li>
+                  <li><a href="#">ダイレクトボンディング</a></li>
+                  <li><a href="#">ラミネートベニア</a></li>
+                  <li><a href="#">銀歯を白くしたい方へ</a></li>
+                  <li><a href="#">入れ歯・ブリッジ</a></li>
+                </ul>
+              </div>
+              <div>
+                <p>歯ぎしり・食いしばり</p>
+                <ul>
+                  <li><a href="#">マウスピースとボトックス治療</a></li>
+                  <li><a href="#">ヒアルロン酸治療</a></li>
+                </ul>
+              </div>
+              <div>
+                <p>一般・予防</p>
+                <ul>
+                  <li><a href="#">虫歯</a></li>
+                  <li><a href="#">歯周病（再生療法）</a></li>
+                  <li><a href="#">予防・メインテナンス</a></li>
+                  <li><a href="#">精密検査・診断</a></li>
+                </ul>
+              </div>
+            </div>
+            <a class="gnav__all" href="#">診療案内の一覧を見る</a>
+          </div>
+        </li>
         <li><a href="#">根管治療</a></li>
         <li><a href="#">インプラント</a></li>
         <li><a href="#">セラミック・補綴</a></li>
@@ -152,7 +199,37 @@
   };
   btn.addEventListener('click', () => toggle(btn.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('click', e => { if (e.target.closest('a')) toggle(false); });
+
+  // 診療案内：PCはマウスを乗せる・クリック・キー操作で、スマートフォン・タブレットはタップで一覧を開く
+  const sub = nav.querySelector('.gnav__sub');
+  const subBtn = sub.querySelector('.gnav__toggle');
+  const panel = sub.querySelector('.gnav__panel');
+  const isWide = () => document.body.clientWidth > 1150;
+  let timer;
+  const openSub = open => {
+    clearTimeout(timer);
+    if (open) {
+      // 下に収まらず、上のほうが広いときは上に開く
+      const r = nav.getBoundingClientRect();
+      const below = innerHeight - r.bottom;
+      panel.classList.toggle('is-up', below < panel.offsetHeight && r.top > below);
+    }
+    subBtn.setAttribute('aria-expanded', open);
+  };
+  sub.addEventListener('pointerenter', e => { if (isWide() && e.pointerType === 'mouse') openSub(true); });
+  // メニューの余白を通って一覧へ移る間に閉じないよう、少し待つ
+  sub.addEventListener('pointerleave', e => { if (isWide() && e.pointerType === 'mouse') timer = setTimeout(openSub, 300, false); });
+  subBtn.addEventListener('click', e => openSub(isWide() && e.pointerType === 'mouse' || subBtn.getAttribute('aria-expanded') !== 'true'));
+  sub.addEventListener('focusout', e => { if (isWide() && e.relatedTarget && !sub.contains(e.relatedTarget)) openSub(false); });
+  document.addEventListener('click', e => { if (isWide() && !sub.contains(e.target)) openSub(false); });
+  panel.addEventListener('click', e => { if (e.target.closest('a')) openSub(false); });
+
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && subBtn.getAttribute('aria-expanded') === 'true') {
+      if (sub.contains(document.activeElement)) subBtn.focus();
+      openSub(false);
+      return;
+    }
     if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { toggle(false); btn.focus(); }
   });
   new ResizeObserver(() => { if (document.body.clientWidth > 1150 && btn.getAttribute('aria-expanded') === 'true') toggle(false); }).observe(document.body);

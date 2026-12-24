@@ -85,7 +85,10 @@
   const toggle = open => {
     btn.setAttribute('aria-expanded', open);
     btn.querySelector('.menu-btn__text').textContent = open ? 'CLOSE' : 'MENU';
-    document.documentElement.classList.toggle('is-menu-open', open);
+    // スクロールバーが出ている環境だけ、その幅を残して開閉時の横ずれを防ぐ
+    const el = document.documentElement;
+    el.style.scrollbarGutter = open && innerWidth > el.clientWidth ? 'stable' : '';
+    el.classList.toggle('is-menu-open', open);
   };
   btn.addEventListener('click', () => toggle(btn.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('click', e => { if (e.target.closest('a')) toggle(false); });

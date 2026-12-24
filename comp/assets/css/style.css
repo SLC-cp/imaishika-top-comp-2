@@ -212,6 +212,36 @@ a { color: inherit; text-decoration: none; }
 .vice__more a { border-bottom: 1px solid; }
 .vice__more a:hover { color: #4a6e7e; }
 
+/* ---------- 根管治療 ----------
+   診療室の写真を左端から大きく出し、右下に3つの数字のネイビーの面を重ねる。その下に呼びかけ、治療法4つ、保険の注記 */
+.root { padding: clamp(72px, 7.5cqw, 140px) 0 clamp(80px, 8cqw, 150px); background: var(--beige); }
+.root .sec-head__en { color: #4a6e7e; }
+.root .sec-head span, .root__item h3 span { display: inline-block; }
+.root p { word-break: auto-phrase; text-wrap: pretty; }
+.root__visual { display: grid; grid-template-columns: 64cqw 1fr; align-items: end; margin-top: 4cqw; }
+.root__visual img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; filter: saturate(.8); }
+.root__facts { position: relative; margin: 0 4cqw -3cqw -7cqw; padding: 1cqw 3cqw; background: var(--navy); color: var(--white); }
+.root__facts li { padding: 1.5cqw 0; }
+.root__facts li + li { border-top: 1px solid rgb(200 217 230 / .4); }
+.root__facts strong { display: block; font: 500 clamp(22px, 1.9cqw, 36px)/1.2 var(--mincho); letter-spacing: .06em; white-space: nowrap; }
+.root__facts b { margin: 0 .06em; font: 500 1.9em/1 var(--latin); font-variant-numeric: lining-nums; letter-spacing: .02em; }
+.root__facts span { display: block; margin-top: .4em; color: var(--sky); font-size: clamp(16px, 1.12cqw, 21px); line-height: 1.6; }
+.root__text { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqw; margin: 7cqw 4cqw 0; }
+.root__text p { font-size: clamp(18px, 1.35cqw, 25px); line-height: 1.95; }
+.root__text .root__call { font: 500 clamp(21px, 1.75cqw, 33px)/1.9 var(--mincho); }
+.root__text .root__note, .root__note { margin-top: .8em; font-size: clamp(15px, 1.05cqw, 20px); line-height: 1.75; }
+.root__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4cqw; margin: 5cqw 4cqw 0; }
+.root__item { padding: 1.4cqw 1.4cqw 1.8cqw; background: var(--white); }
+.root__item img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; filter: saturate(.7); }
+.root__item h3 { display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; min-height: 3em; margin: .6em 0 .5em; font: 500 clamp(20px, 1.6cqw, 31px)/1.5 var(--mincho); font-feature-settings: "palt"; }
+.root__item h3 small { font-size: .75em; }
+.root__item p:not(.root__note), .root__insurance p:not(.root__note) { font-size: clamp(16px, 1.12cqw, 21px); line-height: 1.8; }
+.root__insurance { display: grid; grid-template-columns: auto 1fr; gap: 3.5cqw; align-items: center; margin: 1.4cqw 4cqw 0; padding: 2.2cqw 2.8cqw; border: 1px solid var(--teal); }
+.root__insurance h3 { font: 500 clamp(21px, 1.7cqw, 33px)/1.6 var(--mincho); word-break: auto-phrase; }
+.root__more { margin: 2cqw 4cqw 0; text-align: right; font-size: clamp(17px, 1.25cqw, 23px); }
+.root__more a { border-bottom: 1px solid; }
+.root__more a:hover { color: #4a6e7e; }
+
 /* ---------- スマートフォン・タブレット ---------- */
 @container page (max-width: 1150px) {
   .fv { display: block; overflow: visible; }
@@ -331,4 +361,30 @@ a { color: inherit; text-decoration: none; }
 @container page (min-width: 900px) and (max-width: 1150px) {
   .hero__copy h1 { font-size: 38px; }
   .hero__copy p { font-size: 22px; }
+}
+
+/* ---------- 根管治療（SP・TB） ---------- */
+@container page (max-width: 1150px) {
+  .root__item h3, .root__insurance h3, .root__text .root__call { font-weight: 700; }
+  .root__visual { margin-top: 40px; }
+  .root__facts { margin: 0 var(--gutter) -32px -8cqw; padding: 8px 24px; }
+  .root__facts li { padding: 14px 0; }
+  .root__text { gap: 32px; margin: 72px var(--gutter) 0; }
+  .root__list { grid-template-columns: 1fr 1fr; gap: 16px; margin: 48px var(--gutter) 0; }
+  .root__item { padding: 20px 20px 24px; }
+  .root__item h3 { min-height: 0; margin: 16px 0 8px; font-size: 22px; }
+  .root__insurance { grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 16px var(--gutter) 0; padding: 22px 24px; }
+  .root__more { margin: 24px var(--gutter) 0; }
+}
+@container page (max-width: 900px) {
+  .root__visual img { aspect-ratio: 1; object-position: 35% 50%; }
+}
+@container page (max-width: 700px) {
+  .root__visual { display: block; margin-top: 32px; }
+  .root__visual img { aspect-ratio: 4 / 3; object-position: 30% 50%; }
+  .root__facts { margin: -40px var(--gutter) 0; padding: 6px 22px; }
+  .root__text { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 36px; }
+  .root__text .root__call { font-size: 19px; }
+  .root__list { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 36px; }
+  .root__item, .root__insurance { padding: 18px 18px 20px; }
 }

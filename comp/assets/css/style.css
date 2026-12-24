@@ -45,21 +45,22 @@ a { color: inherit; text-decoration: none; }
   /* ロゴ・一文・ボタンの大きさの単位。通常は幅の1%。横長の画面では高さに合わせて小さくし（最小8割）、上下の余白を保つ */
   --u: clamp(.8cqw, max(640px, var(--page-h, 100svh)) * .018, 1cqw);
 }
-/* 左側の背景：マイクロスコープを薄く敷く。本体がロゴと一文の間に見える大きさ・位置（本体の中心をページ幅の23%に合わせる） */
+/* 左側の背景：マイクロスコープを薄く敷く。本体がロゴと一文の間に見える大きさ・位置（本体の中心をページ幅の30%に合わせる） */
 .fv::before {
-  content: ""; position: absolute; top: calc(var(--h) * -.005); left: min(0px, 23cqw - var(--h) * .553);
+  content: ""; position: absolute; top: calc(var(--h) * -.005); left: calc(30cqw - var(--h) * .553);
   height: calc(var(--h) * .56); aspect-ratio: 920 / 459;
   background: url("../img/bg-microscope.jpg") 0 0 / 100% 100%; opacity: .5; filter: grayscale(1);
-  -webkit-mask-image: linear-gradient(#000 75%, transparent); mask-image: linear-gradient(#000 75%, transparent);
+  -webkit-mask: linear-gradient(#000 75%, transparent), linear-gradient(to right, transparent, #000 25%); -webkit-mask-composite: source-in;
+  mask: linear-gradient(#000 75%, transparent) intersect, linear-gradient(to right, transparent, #000 25%);
 }
 /* 左下の背景：口腔内スキャナー。歯型の3D画像が一文とボタンの間に見える位置。後ろに文字があるので薄くする */
 .fv::after {
-  content: ""; position: absolute; top: calc(var(--h) * .39 + var(--u) * 10); bottom: var(--nav-h); left: 0; width: 40cqw;
+  content: ""; position: absolute; top: calc(var(--h) * .39 + var(--u) * 10); bottom: var(--nav-h); left: 0; width: 48cqw;
   background: url("../img/bg-scanner.jpg") 0 0 / 100% auto no-repeat; opacity: .26; filter: grayscale(1);
   -webkit-mask-image: linear-gradient(transparent, #000 25%); mask-image: linear-gradient(transparent, #000 25%);
 }
 .hero__photo {
-  position: absolute; z-index: 1; top: 0; right: 0; width: 64%; height: calc(100% - var(--nav-h));
+  position: absolute; z-index: 1; top: 0; right: 0; width: 56%; height: calc(100% - var(--nav-h));
   object-fit: cover; object-position: 50% 12%;
   filter: saturate(.72) brightness(1.05);
   -webkit-mask-image: linear-gradient(to right, transparent, #000 12%); mask-image: linear-gradient(to right, transparent, #000 12%);
@@ -73,11 +74,12 @@ a { color: inherit; text-decoration: none; }
 .logo__en { display: block; margin-top: 6px; font: 500 clamp(15px, var(--u) * 1.32, 25px)/1.4 var(--sans); letter-spacing: .1em; margin-right: -.1em; }
 
 .hero__copy { position: relative; z-index: 2; width: max-content; margin-top: calc(var(--h) * .39); padding-bottom: var(--nav-h); display: flex; flex-direction: column; }
-.hero__copy h1 { font: 400 calc(var(--u) * 2.45)/1 var(--mincho); letter-spacing: .06em; color: var(--white); }
+.hero__copy h1 { width: 47cqw; font: 400 calc(var(--u) * 2.45)/1 var(--mincho); letter-spacing: .06em; color: var(--white); }
 .hero__copy h1 span { display: block; width: max-content; padding: .42em 1.2em .5em 4cqw; white-space: nowrap; line-height: 1.3; }
-/* 1行目は左端をぼかし、2行目は文字のすぐ左から帯を始める */
+/* 1行目は左端をぼかし、2行目は文字のすぐ左から帯を始める。
+   2行目は右端をページ幅の47%に揃え、写真（左端44%）に重ねる */
 .hero__copy h1 span:first-child { background: linear-gradient(to right, transparent, var(--navy) 3.8cqw); }
-.hero__copy h1 span:last-child { margin: 3px 0 0 3.3cqw; padding-left: .7cqw; padding-right: 3cqw; background: linear-gradient(to left, transparent, var(--navy) 14%); }
+.hero__copy h1 span:last-child { margin: 3px 0 0 auto; padding-left: .7cqw; padding-right: 3cqw; background: linear-gradient(to left, transparent, var(--navy) 3cqw); }
 .hero__copy em { font-size: 1.26em; font-style: normal; line-height: 1; }
 .hero__copy p {
   width: max-content; margin: calc(var(--u) * 2) 0 0; padding: 0 0 0 4cqw;
@@ -109,8 +111,8 @@ a { color: inherit; text-decoration: none; }
 .menu-btn { display: none; }
 .is-menu-open { overflow: hidden; }
 
-/* 左の白い枠（幅36%）の左右中央、上下の余白は同じ幅にする */
-.hero__links { display: grid; grid-template-columns: repeat(2, max(200px, 13.6cqw, var(--u) * 16)); justify-content: center; gap: .8cqw; width: 36cqw; margin: calc(var(--u) * 2.4) 0; }
+/* 左の白い枠（幅44%）の左右中央、上下の余白は同じ幅にする */
+.hero__links { display: grid; grid-template-columns: repeat(2, 17.6cqw); justify-content: center; gap: .8cqw; width: 44cqw; margin: calc(var(--u) * 2.4) 0; }
 .hero__links a {
   position: relative; display: flex; justify-content: center; align-items: center;
   min-height: max(50px, var(--u) * 3.6); padding: 6px 0;
@@ -171,7 +173,7 @@ a { color: inherit; text-decoration: none; }
   .hero__photo, .hero__copy, .hero__tel, .hero__first { position: relative; inset: auto; width: auto; height: auto; }
   .hero__photo { width: 100%; aspect-ratio: 1 / 1; max-height: calc(var(--page-h, 100svh) * .56); -webkit-mask-image: none; mask-image: none; }
   .hero__copy { margin-top: -68px; padding-bottom: 0; }
-  .hero__copy h1 { font-size: min(6.5cqw, 46px); }
+  .hero__copy h1 { width: auto; font-size: min(6.5cqw, 46px); }
   .hero__copy h1 span:first-child { padding: .42em 1.4em .5em var(--gutter); background: linear-gradient(to right, transparent, var(--navy) var(--gutter)); }
   .hero__copy h1 span:last-child { margin-left: calc(var(--gutter) - 8px); padding: .42em 1.2em .5em 8px; background: linear-gradient(to left, transparent, var(--navy) 14%); }
   .hero__copy p { width: auto; margin: 16px 0 0; padding: 0 var(--gutter); background: none; font-size: min(4.2cqw, 26px); letter-spacing: .03em; }

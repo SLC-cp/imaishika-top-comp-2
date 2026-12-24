@@ -167,14 +167,15 @@ a { color: inherit; text-decoration: none; }
 .feature__body .feature__note.feature__note { font-size: clamp(16px, 1.12cqw, 21px); line-height: 1.8; }
 
 /* ---------- 悩みから探す ----------
-   診療室の写真を薄く敷き（窓辺の置物が写らない範囲に切り抜き）、白いカードを上に4枚、下に3枚並べる */
-.concerns { position: relative; overflow: hidden; padding: clamp(72px, 7.5cqw, 140px) 0 clamp(80px, 8cqw, 150px); }
-.concerns::before { content: ""; position: absolute; inset: -8px; background: url("../img/bg-clinic.jpg") 50% 30% / cover; opacity: .24; filter: grayscale(.7) blur(2px); }
+   ネイビーの地に診療室の写真をうっすら重ね（窓辺の置物が写らない範囲に切り抜き）、白いカードを上に4枚、下に3枚並べる */
+.concerns { position: relative; overflow: hidden; background: var(--navy); color: var(--white); padding: clamp(72px, 7.5cqw, 140px) 0 clamp(80px, 8cqw, 150px); }
+.concerns::before { content: ""; position: absolute; inset: -8px; background: url("../img/bg-clinic.jpg") 50% 30% / cover; opacity: .16; filter: grayscale(1) blur(2px); }
 .concerns > * { position: relative; }
+.concerns .sec-head__en { color: var(--sky); }
 .concerns__list { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 1.4cqw; margin: 4cqw 4cqw 0; }
 .concerns__list li { grid-column: span 2; }
 .concerns__list li:nth-child(5) { grid-column: 2 / span 2; } /* 2段目の3枚を中央に */
-.concern { display: flex; flex-direction: column; height: 100%; padding: 1.4cqw 1.4cqw 1.2cqw; border: 1px solid var(--sky); background: var(--white); transition: border-color .2s, background-color .2s; }
+.concern { display: flex; flex-direction: column; height: 100%; padding: 1.4cqw 1.4cqw 1.2cqw; border: 1px solid var(--sky); background: var(--white); color: var(--navy); transition: border-color .2s, background-color .2s; }
 .concern:hover { border-color: var(--teal); background: #f7fafc; }
 .concern h3 { font: 500 clamp(20px, 1.6cqw, 31px)/1.5 var(--mincho); font-feature-settings: "palt"; white-space: nowrap; }
 .concern__no { margin-right: .5em; color: var(--teal); font-feature-settings: normal; }

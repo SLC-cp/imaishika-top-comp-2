@@ -40,6 +40,8 @@ a { color: inherit; text-decoration: none; }
   position: relative; overflow: hidden;
   height: var(--page-h, 100svh); min-height: 640px; max-height: min(1120px, 52cqw + var(--nav-h)); /* 縦長の画面で写真の左右（顔）が切れないように */
   background: var(--white);
+  /* ロゴ・一文・ボタンの大きさの単位。通常は幅の1%。横長の画面では高さに合わせて小さくし（最小8割）、上下の余白を保つ */
+  --u: clamp(.8cqw, max(640px, var(--page-h, 100svh)) * .018, 1cqw);
 }
 .hero__photo {
   position: absolute; top: 0; right: 0; width: 64%; height: calc(100% - var(--nav-h));
@@ -49,22 +51,22 @@ a { color: inherit; text-decoration: none; }
 }
 
 .header__area { position: absolute; z-index: 3; top: 18px; left: 4cqw; font-size: 14px; line-height: 1.7; }
-.logo { position: absolute; z-index: 3; top: 13%; left: 4cqw; display: flex; align-items: center; gap: 1.3cqw; white-space: nowrap; }
-.logo__mark { flex: none; width: auto; height: clamp(88px, 7.2cqw, 138px); }
+.logo { position: absolute; z-index: 3; top: 13%; left: 4cqw; display: flex; align-items: center; gap: calc(var(--u) * 1.3); white-space: nowrap; }
+.logo__mark { flex: none; width: auto; height: clamp(80px, var(--u) * 7.2, 138px); }
 .logo__name { text-align: center; }
-.logo__ja { display: block; font: 700 clamp(38px, 3.15cqw, 60px)/1.3 var(--mincho); letter-spacing: .08em; margin-right: -.08em; }
-.logo__en { display: block; margin-top: 6px; font: 500 clamp(16px, 1.32cqw, 25px)/1.4 var(--sans); letter-spacing: .1em; margin-right: -.1em; }
+.logo__ja { display: block; font: 700 clamp(35px, var(--u) * 3.15, 60px)/1.3 var(--mincho); letter-spacing: .08em; margin-right: -.08em; }
+.logo__en { display: block; margin-top: 6px; font: 500 clamp(15px, var(--u) * 1.32, 25px)/1.4 var(--sans); letter-spacing: .1em; margin-right: -.1em; }
 
 .hero__copy { position: absolute; z-index: 2; top: 39%; bottom: var(--nav-h); left: 0; display: flex; flex-direction: column; }
-.hero__copy h1 { font: 400 2.45cqw/1 var(--mincho); letter-spacing: .06em; color: var(--white); }
+.hero__copy h1 { font: 400 calc(var(--u) * 2.45)/1 var(--mincho); letter-spacing: .06em; color: var(--white); }
 .hero__copy h1 span { display: block; width: max-content; padding: .42em 1.2em .5em 4cqw; white-space: nowrap; line-height: 1.3; }
 /* 1行目は左端をぼかし、2行目は文字のすぐ左から帯を始める */
 .hero__copy h1 span:first-child { background: linear-gradient(to right, transparent, var(--navy) 3.8cqw); }
 .hero__copy h1 span:last-child { margin: 3px 0 0 3.3cqw; padding-left: .7cqw; padding-right: 3cqw; background: linear-gradient(to left, transparent, var(--navy) 14%); }
 .hero__copy em { font-size: 1.26em; font-style: normal; line-height: 1; }
 .hero__copy p {
-  width: max-content; margin: 2cqw 0 0; padding: 0 0 0 4cqw;
-  font: 500 1.55cqw/1.4 var(--mincho); letter-spacing: .05em;
+  width: max-content; margin: calc(var(--u) * 2) 0 0; padding: 0 0 0 4cqw;
+  font: 500 calc(var(--u) * 1.55)/1.4 var(--mincho); letter-spacing: .05em;
 }
 
 .hero__tel {
@@ -93,11 +95,11 @@ a { color: inherit; text-decoration: none; }
 .is-menu-open { overflow: hidden; scrollbar-gutter: stable; }
 
 /* 左の白い枠（幅36%）の左右中央、一文とメニューの間の上下中央に置く */
-.hero__links { display: grid; grid-template-columns: repeat(2, 16cqw); justify-content: center; gap: .8cqw; width: 36cqw; margin: auto 0; }
+.hero__links { display: grid; grid-template-columns: repeat(2, max(200px, 13.6cqw, var(--u) * 16)); justify-content: center; gap: .8cqw; width: 36cqw; margin: auto 0; }
 .hero__links a {
   position: relative; display: flex; justify-content: center; align-items: center;
-  min-height: max(54px, 3.6cqw); padding: 6px 0;
-  font-size: clamp(16px, 1.25cqw, 21px); font-weight: 700; line-height: 1.45; white-space: nowrap;
+  min-height: max(50px, var(--u) * 3.6); padding: 6px 0;
+  font-size: clamp(16px, var(--u) * 1.25, 21px); font-weight: 700; line-height: 1.45; white-space: nowrap;
   transition: background-color .25s;
 }
 .hero__links a::after {

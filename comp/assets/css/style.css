@@ -128,22 +128,21 @@ a { color: inherit; text-decoration: none; }
 .info h2 { font: 700 17px/1.6 var(--sans); }
 .info p { margin-top: 2px; word-break: auto-phrase; }
 
-/* ---------- 見出し（各ブロック共通）：大きな英字＋明朝のh2＋短い一文 ---------- */
+/* ---------- 見出し（各ブロック共通）：小さな英字＋大きな明朝のh2＋短い一文 ---------- */
 .sec-head { padding: 0 var(--gutter); text-align: center; }
-.sec-head__en { color: var(--teal); font: 500 clamp(52px, 7.4cqw, 132px)/1 var(--latin); letter-spacing: .2em; margin-right: -.2em; }
-.sec-head h2 { margin-top: .5em; font: 500 clamp(24px, 2.7cqw, 48px)/1.5 var(--mincho); letter-spacing: .1em; word-break: auto-phrase; }
+.sec-head__en { color: var(--teal); font: 500 clamp(22px, 1.9cqw, 34px)/1.2 var(--latin); letter-spacing: .24em; margin-right: -.24em; }
+.sec-head h2 { margin-top: .2em; font: 500 clamp(38px, 3.9cqw, 70px)/1.5 var(--mincho); letter-spacing: .1em; word-break: auto-phrase; }
 .sec-head__lead { margin-top: .7em; font-size: clamp(15px, 1.15cqw, 20px); letter-spacing: .12em; word-break: auto-phrase; }
 
 /* ---------- 当院の特徴 ----------
-   写真と文章を左右交互に。写真は画面の端に寄せ、文章は中央寄りに置く */
+   写真と文章を左右交互に。写真は画面の端まで出し、見出しは1行に収める */
 .features { padding: clamp(72px, 7.5cqw, 140px) 0 clamp(80px, 8cqw, 150px); /* 地紋：籠目の線をごく薄く */ background: linear-gradient(rgb(255 255 255 / .7) 0 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='69.28'%3E%3Cpath d='M0 0H40M0 34.64H40M0 69.28H40M0 0L40 69.28M20 0L0 34.64M40 34.64L20 69.28' fill='none' stroke='%23c8d9e6'/%3E%3C/svg%3E"); }
-.feature { display: grid; grid-template-columns: 43.3cqw 32.6cqw; column-gap: 5cqw; align-items: center; margin: 6cqw 2cqw 0; }
-.feature:nth-of-type(even) { grid-template-columns: 32.6cqw 43.3cqw; justify-content: end; }
+.feature { display: grid; grid-template-columns: 46cqw 1fr; column-gap: 4cqw; align-items: center; margin: 5cqw 4cqw 0 0; }
+.feature:nth-of-type(even) { grid-template-columns: 1fr 46cqw; margin: 5cqw 0 0 4cqw; }
 .feature:nth-of-type(even) .feature__photo { order: 1; }
 .feature__photo { width: 100%; height: auto; aspect-ratio: 590 / 405; object-fit: cover; filter: saturate(.8); }
 .feature__en { color: #4a6e7e; font: 500 clamp(24px, 2cqw, 36px)/1.3 var(--latin); font-variant-caps: small-caps; letter-spacing: .08em; }
-.feature h3 { margin: .45em 0 1.1em; font: 500 clamp(22px, 1.9cqw, 34px)/1.75 var(--mincho); letter-spacing: .08em; }
-.feature h3 span { display: block; }
+.feature h3 { margin: .3em 0 .9em; font: 500 clamp(24px, 2.1cqw, 39px)/1.6 var(--mincho); letter-spacing: .05em; white-space: nowrap; }
 .feature__body p:not(.feature__en) { font-size: clamp(16px, 1.1cqw, 20px); line-height: 2; }
 .feature__body p + p { margin-top: .7em; }
 .feature__body .feature__note.feature__note { font-size: clamp(14px, .95cqw, 17px); line-height: 1.8; }
@@ -195,14 +194,17 @@ a { color: inherit; text-decoration: none; }
   .hero__links { grid-template-columns: 1fr; justify-content: stretch; width: auto; gap: 10px; margin: 20px var(--gutter) 28px; }
   .hero__links a { min-height: 62px; padding: 8px 40px; font-size: 18px; }
   .hero__links a::after { top: calc(50% - 5px); right: 12px; width: 8px; height: 8px; }
+  .feature__en { font-size: 18px; }
+  .feature h3 { font-weight: 700; }
   .hero__tel { order: 4; padding: 26px var(--gutter); }
   .hero__tel p { border: 0; padding: 0; }
   .hero__tel a { margin-top: 0; font-size: 36px; }
 }
 @container page (max-width: 700px) {
   .info { grid-template-columns: minmax(0, 1fr); }
-  .sec-head__en { font-size: 12.6cqw; letter-spacing: .14em; margin-right: -.14em; }
-  .sec-head h2 { font-size: min(6.1cqw, 34px); letter-spacing: .04em; }
+  .sec-head__en { font-size: 18px; }
+  .sec-head h2 { font-size: min(7.1cqw, 42px); letter-spacing: .03em; }
+  .feature h3 { font-size: min(4.9cqw, 28px); letter-spacing: .02em; }
   /* 写真→文章の縦積み。写真は左右交互に画面の端まで出す */
   .feature, .feature:nth-of-type(even) { display: block; margin: 56px 0 0; }
   .feature__photo { width: calc(100% - var(--gutter)); }
@@ -212,8 +214,9 @@ a { color: inherit; text-decoration: none; }
 @container page (min-width: 700px) and (max-width: 1150px) {
   .hero__links { grid-template-columns: repeat(3, 1fr); }
   .hero__links a { padding: 8px 20px; }
-  .feature { grid-template-columns: 44cqw 1fr; column-gap: 4cqw; margin: 64px var(--gutter) 0 0; }
-  .feature:nth-of-type(even) { grid-template-columns: 1fr 44cqw; margin: 64px 0 0 var(--gutter); }
+  .feature h3 { font-size: 2.85cqw; letter-spacing: .02em; }
+  .feature { grid-template-columns: 38cqw 1fr; column-gap: 3.5cqw; margin: 64px var(--gutter) 0 0; }
+  .feature:nth-of-type(even) { grid-template-columns: 1fr 38cqw; margin: 64px 0 0 var(--gutter); }
 }
 /* 横向きタブレット：最初の画面にボタンまで収める */
 @container page (min-width: 900px) and (max-width: 1150px) {

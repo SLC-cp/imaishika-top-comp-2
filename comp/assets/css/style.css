@@ -362,6 +362,37 @@ a { color: inherit; text-decoration: none; }
 .faq__links li:last-child a, .faq__links a:hover { background: var(--navy); color: var(--white); }
 .faq__links li:last-child a:hover { background: #4a6e7e; border-color: #4a6e7e; }
 
+/* ---------- アクセス・診療時間 ---------- */
+.access { padding: clamp(72px, 7.5cqw, 140px) 0 clamp(80px, 8cqw, 150px); /* 地紋・配色：根管治療と同じ */ background: linear-gradient(rgb(86 124 141 / .85) 0 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='69.28'%3E%3Cpath d='M0 0H40M0 34.64H40M0 69.28H40M0 0L40 69.28M20 0L0 34.64M40 34.64L20 69.28' fill='none' stroke='%23fff'/%3E%3C/svg%3E") var(--teal); }
+.access .sec-head { color: var(--white); }
+.access .sec-head__en { color: var(--white); }
+.access h2 span, .access h3 span { display: inline-block; }
+.access__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8cqw; margin: 4cqw 4cqw 0; }
+.access__item { display: flex; flex-direction: column; padding: 1.6cqw 1.6cqw 2.2cqw; background: var(--white); }
+.access__item img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; filter: saturate(.8); }
+.access__item:first-child img { filter: saturate(.75) contrast(.85) brightness(1.04); } /* 元写真の明暗が強いため、やわらげる */
+.access__item h3 { margin: .7em 0 .3em; font: 500 clamp(28px, 2.3cqw, 44px)/1.5 var(--mincho); letter-spacing: .04em; }
+.access__item h3 small { font-size: .62em; }
+.access__item p { font-size: var(--body); line-height: 1.8; }
+.access__route { margin: 1cqw 0 0; border-top: 1px solid var(--sky); font-size: var(--body); line-height: 1.75; }
+.access__route > div { padding: .8em 0; border-bottom: 1px solid var(--sky); }
+.access__route dt { color: #4a6e7e; font-weight: 700; }
+.access__route dd { margin: .1em 0 0; text-wrap: pretty; }
+.access__map { margin-top: auto; padding-top: 1.8cqw; }
+.access__map a { display: flex; justify-content: center; align-items: center; min-height: clamp(60px, 4.6cqw, 90px); background: var(--navy); color: var(--white); font-weight: 700; transition: background .2s; }
+.access__map a:hover { background: #4a6e7e; }
+.access__hours { width: 100%; margin: .8cqw 0 1.4cqw; border-collapse: collapse; table-layout: fixed; font-size: var(--body); line-height: 1.5; text-align: center; }
+.access__hours :is(th, td) { padding: 1.2em 0; border-bottom: 1px solid var(--sky); font-weight: 500; }
+.access__hours thead { background: var(--sky); }
+.access__hours thead :is(th, td) { padding: .5em 0; font-weight: 700; white-space: nowrap; }
+.access__hours tr > :first-child { width: 27%; }
+.access__hours tbody th { font-weight: 700; }
+.access__hours th small { display: block; font-size: var(--note); font-weight: 500; }
+.access__hours td { position: relative; }
+.access__hours i { display: inline-block; width: .75em; height: .75em; border-radius: 50%; background: var(--teal); }
+.access__hours td small { position: absolute; margin-left: .1em; font-size: .75em; }
+.access__item .access__note { margin-top: .5em; padding-left: 1em; font-size: var(--note); line-height: 1.7; text-indent: -1em; }
+
 /* ---------- スマートフォン・タブレット ---------- */
 @container page (max-width: 1150px) {
   .fv { display: block; overflow: visible; }
@@ -620,4 +651,28 @@ a { color: inherit; text-decoration: none; }
   .faq__list { margin-top: 32px; }
   .faq__links { gap: 10px; margin-top: 32px; }
   .faq__links a { min-height: 76px; padding: 10px 4px; font-size: min(4.3cqw, 18px); }
+}
+
+/* ---------- アクセス・診療時間（SP・TB） ---------- */
+@container page (max-width: 1150px) {
+  .access h3 { font-weight: 700; }
+  .access__list { gap: 16px; margin: 40px var(--gutter) 0; }
+  .access__item { padding: 20px 20px 24px; }
+  .access__item h3 { font-size: 26px; letter-spacing: 0; }
+  .access__route { margin-top: 12px; }
+  .access__map { padding-top: 20px; }
+  .access__hours { margin: 10px 0 16px; }
+}
+@container page (max-width: 900px) {
+  .access__list { grid-template-columns: minmax(0, 1fr); }
+}
+@container page (max-width: 700px) {
+  .access__list { gap: 12px; margin-top: 32px; }
+  .access__item { padding: 18px 18px 22px; }
+  .access__item h3 { font-size: 24px; }
+  .access__hours { font-size: 16px; }
+  .access__hours :is(th, td) { padding: .9em 0; }
+  .access__hours tr > :first-child { width: 30%; }
+  .access__hours tr > :last-child { width: 12%; }
+  .access__hours th small { font-size: 14px; letter-spacing: -.02em; }
 }

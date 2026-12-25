@@ -243,22 +243,20 @@ a { color: inherit; text-decoration: none; }
 .root__more a:hover { border-color: transparent; }
 
 /* ---------- 白い歯・セラミック ---------- */
-.white { position: relative; overflow: hidden; padding: clamp(72px, 7.5cqw, 140px) 0 clamp(80px, 8cqw, 150px); background: var(--navy); color: var(--white); }
-.white::before { content: ""; position: absolute; inset: -8px; background: url("../img/bg-chair.jpg") 50% 30% / cover; opacity: .11; filter: grayscale(1) blur(2px); }
-.white > * { position: relative; }
-.white .sec-head__en, .white dt, .white__note { color: var(--sky); }
+.white { padding: clamp(72px, 7.5cqw, 140px) 0 clamp(80px, 8cqw, 150px); background: var(--white); }
+.white dt, .white__note { color: #4a6e7e; }
 .white .sec-head__lead span, .white__list h3 span { display: inline-block; }
 .white p, .white dd { text-wrap: pretty; }
 .white__main { display: grid; grid-template-columns: 44cqw 1fr; gap: 5cqw; align-items: center; margin: 4cqw 4cqw 0 0; }
-.white__main img { width: 100%; height: 100%; min-height: 36cqw; object-fit: cover; filter: saturate(.8); }
+.white__main img { width: 100%; height: 100%; min-height: 36cqw; object-fit: cover; object-position: 72% 50%; filter: saturate(.8); }
 .white__body h3 { font: 500 clamp(28px, 2.5cqw, 46px)/1.5 var(--mincho); letter-spacing: .06em; }
 .white__body p { margin-top: .6em; font-size: clamp(18px, 1.35cqw, 25px); line-height: 1.95; }
-.white dl { margin: 1.8cqw 0 0; border-top: 1px solid rgb(200 217 230 / .4); font-size: clamp(16px, 1.2cqw, 22px); line-height: 1.7; }
-.white dl div { display: grid; grid-template-columns: 7.5em 1fr; padding: .75em 0; border-bottom: 1px solid rgb(200 217 230 / .4); }
+.white dl { margin: 1.8cqw 0 0; border-top: 1px solid var(--sky); font-size: clamp(16px, 1.2cqw, 22px); line-height: 1.7; }
+.white dl div { display: grid; grid-template-columns: 7.5em 1fr; padding: .75em 0; border-bottom: 1px solid var(--sky); }
 .white dt { font-family: var(--mincho); font-size: 1.05em; }
 .white dd { margin: 0; }
-.white__list { margin: 5cqw 4cqw 0; border-top: 1px solid var(--sky); }
-.white__list li { display: grid; grid-template-columns: 27cqw 1fr; gap: 3cqw; align-items: baseline; padding: 1.7cqw 1cqw; border-bottom: 1px solid rgb(200 217 230 / .4); }
+.white__list { margin: 5cqw 4cqw 0; border-top: 1px solid var(--teal); }
+.white__list li { display: grid; grid-template-columns: 27cqw 1fr; gap: 3cqw; align-items: baseline; padding: 1.7cqw 1cqw; border-bottom: 1px solid var(--sky); }
 .white__list h3 { font: 500 clamp(21px, 1.75cqw, 33px)/1.5 var(--mincho); font-feature-settings: "palt"; }
 .white__list h3 small { font-size: .75em; }
 .white__list p { font-size: clamp(16px, 1.2cqw, 22px); line-height: 1.8; }

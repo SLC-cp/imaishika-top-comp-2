@@ -395,7 +395,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- フッター ---------- */
 .footer { background: var(--navy); color: var(--white); font-size: var(--note); line-height: 1.8; }
-.footer__main { display: grid; grid-template-columns: 1fr auto; gap: 6cqw; padding: clamp(56px, 5cqw, 96px) 4cqw clamp(48px, 4cqw, 80px); }
+.footer__main { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 3cqw; padding: clamp(56px, 5cqw, 96px) 4cqw clamp(48px, 4cqw, 80px); }
 .footer__logo { display: inline-flex; align-items: center; gap: 1.2cqw; }
 .footer__logo img { width: auto; height: clamp(64px, 5.4cqw, 104px); filter: brightness(0) invert(1); } /* ネイビーのロゴを白に */
 .footer__logo b { display: block; font: 700 clamp(28px, 2.4cqw, 46px)/1.3 var(--mincho); letter-spacing: .08em; }
@@ -404,13 +404,17 @@ a { color: inherit; text-decoration: none; }
 .footer__tel { margin-top: .5em; }
 .footer__tel span { display: block; }
 .footer__tel a { display: inline-block; font: 600 clamp(36px, 3cqw, 58px)/1.3 var(--latin); font-variant-numeric: lining-nums; letter-spacing: .03em; }
-.footer dl { margin: .8em 0 0; }
-.footer dl > div { display: flex; gap: 1.2em; }
+.footer__sns { margin-top: .9em; }
+.footer__sns a { display: inline-flex; align-items: center; gap: .6em; padding: .45em 1.1em; border: 1px solid rgb(200 217 230 / .6); transition: background .2s, color .2s; }
+.footer__sns a:hover { background: var(--white); color: var(--navy); }
+.footer__sns svg { width: 1.4em; height: 1.4em; }
+.footer dl { margin: 0; }
+.footer dl > div { display: flex; gap: 1em; padding: .3em 0; }
 .footer dt { flex: none; width: 4em; font-weight: 700; }
 .footer dd { margin: 0; }
 .footer dd span { display: inline-block; }
-.footer__nav { display: grid; grid-template-columns: auto auto; gap: 5cqw; }
-.footer__nav p { margin-bottom: .6em; padding-bottom: .4em; border-bottom: 1px solid rgb(200 217 230 / .45); color: var(--sky); font: 500 clamp(20px, 1.6cqw, 30px)/1.5 var(--mincho); letter-spacing: .06em; }
+.footer__nav { display: contents; } /* 2つの一覧を、医院の情報・診療時間と同じ列に並べる */
+.footer__title { margin-bottom: .6em; padding-bottom: .4em; border-bottom: 1px solid rgb(200 217 230 / .45); color: var(--sky); font: 500 clamp(20px, 1.6cqw, 30px)/1.5 var(--mincho); letter-spacing: .06em; }
 .footer__nav a { display: block; padding: .3em 0; }
 .footer__nav a:hover, .footer__tel a:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .footer__copy { padding: 1.2em 4cqw; border-top: 1px solid rgb(200 217 230 / .3); text-align: center; }
@@ -702,16 +706,14 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- フッター（SP・TB） ---------- */
 @container page (max-width: 1150px) {
-  .footer__main { gap: 40px; padding: 56px var(--gutter) 48px; }
+  .footer__main { gap: 40px 24px; padding: 56px var(--gutter) 48px; }
   .footer__logo { gap: 14px; }
-  .footer__nav { gap: 32px; }
 }
 @container page (max-width: 900px) {
-  .footer__main { grid-template-columns: minmax(0, 1fr); }
-  .footer__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer__main { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: normal; }
 }
 @container page (max-width: 700px) {
-  .footer__main { gap: 36px; padding: 48px var(--gutter) 36px; }
-  .footer__nav { gap: 18px; }
+  .footer__main { gap: 36px 18px; padding: 48px var(--gutter) 36px; }
+  .footer__clinic, .footer__hours { grid-column: 1 / -1; }
   .footer__nav a { padding: 8px 0; line-height: 1.5; word-break: auto-phrase; }
 }

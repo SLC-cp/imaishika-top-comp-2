@@ -351,7 +351,7 @@ a { color: inherit; text-decoration: none; }
 .faq__list { margin: 4cqw 4cqw 0; border-top: 1px solid var(--teal); }
 .faq__list > div { padding: 2cqw 1cqw; border-bottom: 1px solid #a9bfce; }
 .faq__list dt, .faq__list dd { display: grid; grid-template-columns: clamp(24px, 3cqw, 58px) 1fr; align-items: baseline; margin: 0; }
-.faq__list dt { font: 500 clamp(21px, 1.75cqw, 33px)/1.6 var(--mincho); font-feature-settings: "palt"; }
+.faq__list dt { font-size: var(--body); font-weight: 700; line-height: 1.7; } /* 書体とサイズは答えと同じ。太字で見分ける */
 .faq__list dd { margin-top: .6em; font-size: var(--body); line-height: 1.9; text-wrap: pretty; }
 .faq__list dt::before, .faq__list dd::before { color: #4a6e7e; font: 600 clamp(27px, 2.2cqw, 42px)/1 var(--latin); }
 .faq__list dt::before { content: "Q"; }
@@ -611,14 +611,13 @@ a { color: inherit; text-decoration: none; }
 @container page (max-width: 1150px) {
   .faq__list { margin: 40px var(--gutter) 0; }
   .faq__list > div { padding: 24px 0; }
-  .faq__list dt { font-weight: 700; word-break: auto-phrase; }
+  .faq__list dt { word-break: auto-phrase; }
   .faq__list dd { margin-top: 12px; }
   .faq__list dt, .faq__list dd { grid-template-columns: 24px 1fr; column-gap: .8em; }
   .faq__links { grid-template-columns: repeat(2, minmax(0, 320px)); gap: 16px; margin: 40px var(--gutter) 0; }
 }
 @container page (max-width: 700px) {
   .faq__list { margin-top: 32px; }
-  .faq__list dt { font-size: 20px; }
   .faq__links { gap: 10px; margin-top: 32px; }
   .faq__links a { min-height: 76px; padding: 10px 4px; font-size: min(4.3cqw, 18px); }
 }

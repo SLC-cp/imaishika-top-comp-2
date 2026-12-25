@@ -279,6 +279,24 @@ a { color: inherit; text-decoration: none; }
 .white__more a { border-bottom: 1px solid; }
 .white__more a:hover { border-color: transparent; }
 
+/* ---------- 歯周病・口元の治療 ---------- */
+.care { position: relative; overflow: hidden; padding: clamp(72px, 7.5cqw, 140px) 0 clamp(80px, 8cqw, 150px); background: var(--teal); color: var(--white); }
+/* 写真は乗算で重ね、地のティールより明るくしない（白い文字の読みやすさを保つ） */
+.care::before { content: ""; position: absolute; inset: -8px; background: url("../img/bg-chair.jpg") 50% 50% / cover; opacity: .3; filter: grayscale(1) blur(2px); mix-blend-mode: multiply; }
+.care > * { position: relative; }
+.care .sec-head__en { color: var(--white); }
+.care__list { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, auto); gap: 0 5cqw; margin: 4cqw 4cqw 0; }
+.care__item { display: grid; grid-row: span 6; grid-template-rows: subgrid; } /* 左右の見出し・一覧・リンクの高さをそろえる */
+.care__item img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; filter: saturate(.8); }
+.care__item h3 { margin-top: .8em; font: 500 clamp(28px, 2.5cqw, 46px)/1.5 var(--mincho); letter-spacing: .06em; }
+.care__item p { margin-top: .6em; font-size: var(--body); line-height: 1.95; text-wrap: pretty; }
+.care__item ul { display: grid; grid-template-columns: 1fr 1fr; align-content: start; column-gap: 2cqw; margin-top: 1.8cqw; border-top: 1px solid rgb(255 255 255 / .5); font-size: var(--body); line-height: 1.6; }
+.care__item li { padding: .7em 0; border-bottom: 1px solid rgb(255 255 255 / .5); }
+.care__item .care__note { margin-top: 1em; font-size: var(--note); line-height: 1.75; }
+.care__item .care__more { margin-top: 1.4em; text-align: right; }
+.care__more a { border-bottom: 1px solid; }
+.care__more a:hover { border-color: transparent; }
+
 /* ---------- スマートフォン・タブレット ---------- */
 @container page (max-width: 1150px) {
   .fv { display: block; overflow: visible; }
@@ -449,4 +467,20 @@ a { color: inherit; text-decoration: none; }
   .white__list { margin-top: 36px; }
   .white__list li { display: block; padding: 18px 0; }
   .white__list li p { margin-top: 6px; }
+}
+
+/* ---------- 歯周病・口元の治療（SP・TB） ---------- */
+@container page (max-width: 1150px) {
+  .care h3 { font-weight: 700; }
+  .care__list { gap: 0 32px; margin: 40px var(--gutter) 0; }
+  .care__item ul { margin-top: 20px; column-gap: 16px; }
+}
+@container page (max-width: 900px) {
+  .care__item h3 { font-size: 26px; letter-spacing: 0; }
+  .care__item ul { grid-template-columns: minmax(0, 1fr); }
+}
+@container page (max-width: 700px) {
+  .care__list { display: block; margin-top: 32px; }
+  .care__item { display: block; }
+  .care__item + .care__item { margin-top: 56px; }
 }

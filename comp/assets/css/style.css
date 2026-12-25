@@ -370,9 +370,6 @@ a { color: inherit; text-decoration: none; }
 .access__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8cqw; margin: 4cqw 4cqw 0; }
 .access__item { display: flex; flex-direction: column; padding: 1.6cqw 1.6cqw 2.2cqw; background: var(--white); }
 .access__item img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; filter: saturate(.8); }
-.access__item h3:first-child { margin-top: 0; }
-.access__item .access__parking { margin: 1.2em 0 .7em; }
-.access__parking + img { flex: 1 0 auto; } /* 左のカードと下端がそろうよう、余った高さを写真で埋める */
 .access__item:first-child img { filter: saturate(.75) contrast(.85) brightness(1.04); } /* 元写真の明暗が強いため、やわらげる */
 .access__item h3 { margin: .7em 0 .3em; font: 500 clamp(28px, 2.3cqw, 44px)/1.5 var(--mincho); letter-spacing: .04em; }
 .access__item h3 small { font-size: .62em; }
@@ -395,6 +392,29 @@ a { color: inherit; text-decoration: none; }
 .access__hours i { display: inline-block; width: .75em; height: .75em; border-radius: 50%; background: var(--teal); }
 .access__hours td small { position: absolute; margin-left: .1em; font-size: .75em; }
 .access__item .access__note { margin-top: .5em; padding-left: 1em; font-size: var(--note); line-height: 1.7; text-indent: -1em; }
+
+/* ---------- フッター ---------- */
+.footer { background: var(--navy); color: var(--white); font-size: var(--note); line-height: 1.8; }
+.footer__main { display: grid; grid-template-columns: 1fr auto; gap: 6cqw; padding: clamp(56px, 5cqw, 96px) 4cqw clamp(48px, 4cqw, 80px); }
+.footer__logo { display: inline-flex; align-items: center; gap: 1.2cqw; }
+.footer__logo img { width: auto; height: clamp(64px, 5.4cqw, 104px); filter: brightness(0) invert(1); } /* ネイビーのロゴを白に */
+.footer__logo b { display: block; font: 700 clamp(28px, 2.4cqw, 46px)/1.3 var(--mincho); letter-spacing: .08em; }
+.footer__logo span span { display: block; font-size: clamp(13px, 1cqw, 19px); letter-spacing: .1em; }
+.footer address { margin-top: 1.6em; font-style: normal; }
+.footer__tel { margin-top: .5em; }
+.footer__tel span { display: block; }
+.footer__tel a { display: inline-block; font: 600 clamp(36px, 3cqw, 58px)/1.3 var(--latin); font-variant-numeric: lining-nums; letter-spacing: .03em; }
+.footer dl { margin: .8em 0 0; }
+.footer dl > div { display: flex; gap: 1.2em; }
+.footer dt { flex: none; width: 4em; font-weight: 700; }
+.footer dd { margin: 0; }
+.footer dd span { display: inline-block; }
+.footer__nav { display: grid; grid-template-columns: auto auto; gap: 5cqw; }
+.footer__nav p { margin-bottom: .6em; padding-bottom: .4em; border-bottom: 1px solid rgb(200 217 230 / .45); color: var(--sky); font: 500 clamp(20px, 1.6cqw, 30px)/1.5 var(--mincho); letter-spacing: .06em; }
+.footer__nav a { display: block; padding: .3em 0; }
+.footer__nav a:hover, .footer__tel a:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.footer__copy { padding: 1.2em 4cqw; border-top: 1px solid rgb(200 217 230 / .3); text-align: center; }
+.footer__copy small { font-size: clamp(13px, .95cqw, 18px); letter-spacing: .08em; }
 
 /* ---------- スマートフォン・タブレット ---------- */
 @container page (max-width: 1150px) {
@@ -678,4 +698,20 @@ a { color: inherit; text-decoration: none; }
   .access__hours tr > :first-child { width: 30%; }
   .access__hours tr > :last-child { width: 12%; }
   .access__hours th small { font-size: 14px; letter-spacing: -.02em; }
+}
+
+/* ---------- フッター（SP・TB） ---------- */
+@container page (max-width: 1150px) {
+  .footer__main { gap: 40px; padding: 56px var(--gutter) 48px; }
+  .footer__logo { gap: 14px; }
+  .footer__nav { gap: 32px; }
+}
+@container page (max-width: 900px) {
+  .footer__main { grid-template-columns: minmax(0, 1fr); }
+  .footer__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container page (max-width: 700px) {
+  .footer__main { gap: 36px; padding: 48px var(--gutter) 36px; }
+  .footer__nav { gap: 18px; }
+  .footer__nav a { padding: 8px 0; line-height: 1.5; word-break: auto-phrase; }
 }

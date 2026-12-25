@@ -232,7 +232,7 @@ a { color: inherit; text-decoration: none; }
 .root__facts span { display: block; margin-top: .4em; color: var(--sky); font-size: var(--note); line-height: 1.6; }
 .root__text { display: grid; gap: 1.8cqw; margin: 6.5cqw 4cqw 0; }
 .root__text p { font-size: var(--body); line-height: 1.95; }
-.root__text .root__call { font: 500 clamp(21px, 1.75cqw, 33px)/1.9 var(--mincho); }
+.root__text .root__call { font: 500 clamp(25px, 2.1cqw, 40px)/1.8 var(--mincho); }
 .root__text .root__note, .root__note { margin-top: .8em; font-size: var(--note); line-height: 1.75; }
 .root__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4cqw; margin: 5cqw 4cqw 0; }
 .root__item { padding: 1.4cqw 1.4cqw 1.8cqw; background: var(--white); color: var(--navy); }
@@ -440,7 +440,7 @@ a { color: inherit; text-decoration: none; }
   .root__visual img { aspect-ratio: 4 / 3; object-position: 30% 50%; }
   .root__facts { margin: -40px var(--gutter) 0; padding: 6px 22px; }
   .root__text { gap: 16px; margin-top: 36px; }
-  .root__text .root__call { font-size: 19px; }
+  .root__text .root__call { font-size: 22px; }
   .root__list { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 36px; }
   .root__item, .root__insurance { padding: 18px 18px 20px; }
 }

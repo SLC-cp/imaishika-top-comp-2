@@ -247,7 +247,9 @@ a { color: inherit; text-decoration: none; }
 .root__more a:hover { border-color: transparent; }
 
 /* ---------- 白い歯・セラミック ---------- */
-.white { padding: clamp(72px, 7.5cqw, 140px) 0 clamp(80px, 8cqw, 150px); background: var(--white); }
+.white { position: relative; overflow: hidden; padding: clamp(72px, 7.5cqw, 140px) 0 clamp(80px, 8cqw, 150px); }
+.white::before { content: ""; position: absolute; inset: -8px; background: url("../img/bg-waiting.jpg") 50% 50% / cover; opacity: .16; filter: grayscale(.7) blur(2px); }
+.white > * { position: relative; }
 .white .sec-head__lead span, .white__list h3 span { display: inline-block; }
 .white p { text-wrap: pretty; }
 .white__main { display: grid; grid-template-columns: 44cqw 1fr; gap: 5cqw; align-items: start; margin: 4cqw 4cqw 0 0; }
@@ -297,6 +299,24 @@ a { color: inherit; text-decoration: none; }
 .care__item .care__more { margin-top: 1.4em; text-align: right; }
 .care__more a { border-bottom: 1px solid; }
 .care__more a:hover { border-color: transparent; }
+
+/* ---------- 検査と院内設備 ---------- */
+.equip { padding: clamp(72px, 7.5cqw, 140px) 0 clamp(80px, 8cqw, 150px); background: var(--beige); }
+.equip .sec-head__en { color: #4a6e7e; }
+.equip__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4cqw; margin: 4cqw 4cqw 0; }
+.equip__item { padding: 1.4cqw 1.4cqw 1.8cqw; background: var(--white); }
+.equip__item--large { grid-column: span 2; padding-bottom: 2.2cqw; }
+.equip__item img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; filter: saturate(.8); }
+.equip__item--large img { aspect-ratio: 16 / 9; object-position: 50% 100%; }
+.equip__item h3 { margin: .8em 0 .4em; font: 500 clamp(20px, 1.6cqw, 31px)/1.5 var(--mincho); font-feature-settings: "palt"; }
+.equip__item--large h3 { margin-top: .7em; font-size: clamp(25px, 2.1cqw, 40px); letter-spacing: .04em; }
+.equip__item h3 span { display: inline-block; }
+.equip__item h3 small { font-size: .65em; }
+.equip__item p { font-size: var(--body); line-height: 1.8; text-wrap: pretty; }
+.equip__item .equip__note { margin-top: .6em; font-size: var(--note); line-height: 1.75; }
+.equip__more { margin: 2cqw 4cqw 0; text-align: right; font-size: var(--body); }
+.equip__more a { border-bottom: 1px solid; }
+.equip__more a:hover { border-color: transparent; }
 
 /* ---------- スマートフォン・タブレット ---------- */
 @container page (max-width: 1150px) {
@@ -484,4 +504,18 @@ a { color: inherit; text-decoration: none; }
   .care__list { display: block; margin-top: 32px; }
   .care__item { display: block; }
   .care__item + .care__item { margin-top: 56px; }
+}
+
+/* ---------- 検査と院内設備（SP・TB） ---------- */
+@container page (max-width: 1150px) {
+  .equip h3 { font-weight: 700; }
+  .equip__list { grid-template-columns: 1fr 1fr; gap: 16px; margin: 40px var(--gutter) 0; }
+  .equip__item, .equip__item--large { grid-column: auto; padding: 20px 20px 24px; }
+  .equip__item img, .equip__item--large img { aspect-ratio: 3 / 2; }
+  .equip__item h3, .equip__item--large h3 { margin: 16px 0 8px; font-size: 22px; letter-spacing: 0; }
+  .equip__more { margin: 24px var(--gutter) 0; }
+}
+@container page (max-width: 700px) {
+  .equip__list { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 32px; }
+  .equip__item, .equip__item--large { padding: 18px 18px 20px; }
 }
